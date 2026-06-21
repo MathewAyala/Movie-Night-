@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import MovieCard from './MovieCard.jsx'
 
 const initialMovies = [
   { id: 1, title: "The Matrix",                         genre: "Sci-Fi",    year: 1999, watched: false },
@@ -11,18 +12,29 @@ const initialMovies = [
 ]
 
 export default function App() {
-  const [movie, setMovies] = useState(initialMovies);
-  return (
-    <div>
-        <h1>Movie Night</h1>
-        <ul>
-          {initialMovies.map(movie =>
-          <div>
-            <p>{movie.title}</p>
-            {/* <p>{movie.genre}</p> */}
-          </div>
-          )}
-        </ul>
-    </div>
+  const [allMovies, setAllMovies] = useState(initialMovies);
+  
+  function toggleWatched(id) { 
+   const updatedCatalog = allMovies.map((movie) => {
+      if (movie.id === id){
+        return {...movie, watched: !movie.watched};
+      }
+      else{
+        return movie;
+      }
+    })
+     setAllMovies(updatedCatalog);
+  }
+
+  return ( 
+        <div>
+          <h1>Mathew's Movie List</h1>
+          <hr></hr>
+          <br></br>
+          {allMovies.map(movie =>
+           <MovieCard key={movie.id} mov = {movie} onToggle={toggleWatched} />
+          
+           )}
+        </div>
   )
 }
